@@ -5,6 +5,10 @@ package griglia;
 import java.util.ArrayList;
 import java.util.List;
 
+import tris.Segno;
+
+import java.util.Iterator;
+
 /**
  * Una griglia di righe × colonne caselle, per qualunque tipo di valore T. Ogni casella è vuota o
  * contiene un valore (mai null). Le righe e le colonne si contano da 0, dall'alto e da sinistra.
@@ -12,7 +16,7 @@ import java.util.List;
  * IL PEZZO MANCANTE: i campi e i corpi dei metodi segnati «scrivete qui». I contratti sono nei commenti.
  * Non cambiate le intestazioni dei metodi (nome, parametri, tipo restituito) né quella della classe.
  */
-public class Griglia<T> {
+public class Griglia<T> implements Iterable<T> {
     // scrivete qui i campi che vi servono
     private int righe;
     private int colonne;
@@ -88,7 +92,7 @@ public class Griglia<T> {
 
     /** Vero se nessuna casella è vuota. */
     public boolean isPiena() {
-         for (T x : this.caselle) {
+        for (T x : this.caselle) {
             if (x == null) {
                 return false;
             }
@@ -193,5 +197,18 @@ public class Griglia<T> {
             s.append("\n");
         }
         return s.toString();
+    }
+
+    /** I valori delle caselle piene, riga per riga, da sinistra a destra (per il for). Ogni chiamata dà un iteratore
+     *  nuovo, che parte dalla prima casella piena. */
+    @Override
+    public Iterator<T> iterator() {
+        List<T> piene = new ArrayList<>();
+        for (T x : this.caselle) {
+            if (x != null) {
+                piene.add(x);
+            }
+        }
+        return piene.iterator();
     }
 }
